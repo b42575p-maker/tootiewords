@@ -56,7 +56,7 @@ export default function PrivacyPage() {
             </h1>
 
             <p className="mt-4 text-sm text-[#765f59]">
-              Last updated: September 10, 2026
+              Last updated: December 2, 2026
             </p>
 
             <div className="mt-10 space-y-9 leading-8 text-[#584641]">
@@ -85,6 +85,37 @@ export default function PrivacyPage() {
                   you enter into the word tools are used to provide results.
                   TootieWords does not require you to provide personal
                   information in order to use these tools.
+                </p>
+              </section>
+
+              <section>
+                <h2 className="mb-3 text-2xl font-bold text-[#3d2b2b]">
+                  Games, Saved Progress, and Community Stats
+                </h2>
+
+                <p>
+                  The TootieWords games save your progress, scores, and streaks
+                  in your own browser (using local storage) so you can pick up
+                  where you left off. This information stays on your device
+                  and is not sent to us.
+                </p>
+
+                <p className="mt-4">
+                  Tootie&apos;s Word Pounce also shows community stats, such as
+                  how many players found a word today. To count these, your
+                  browser creates a random player ID, and when you find a word
+                  the game sends that ID, the word, and the puzzle date to our
+                  server. The ID is not linked to your name, email address, or
+                  any account, and we use it only to count each player once.
+                  Your IP address may be used briefly to prevent abuse, but it
+                  is not stored with these stats.
+                </p>
+
+                <p className="mt-4">
+                  Your game results are only shared with others if you choose
+                  to use a Share button. You can remove your saved progress and
+                  player ID at any time by clearing this site&apos;s data in
+                  your browser settings.
                 </p>
               </section>
 
