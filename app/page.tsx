@@ -6,6 +6,7 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import WordFinder from "@/components/WordFinder";
 import TodaysPuzzles from "@/components/TodaysPuzzles";
+import PrintablesPromo from "@/components/PrintablesPromo";
 
 export const metadata: Metadata = {
   title: "Free Word Finder & Letter Unscrambler",
@@ -115,6 +116,8 @@ export default function Home() {
 
         <div className="mx-auto max-w-6xl">
           <TodaysPuzzles />
+
+          <PrintablesPromo />
 
           <div className="grid gap-7 md:grid-cols-3">
             <ToolCard

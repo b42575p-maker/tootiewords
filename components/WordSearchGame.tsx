@@ -19,6 +19,8 @@ import {
   type Difficulty,
   type Puzzle,
 } from "@/lib/word-search";
+import Link from "next/link";
+
 import NextPuzzleCountdown from "@/components/NextPuzzleCountdown";
 import { shareOrCopy } from "@/lib/games";
 
@@ -324,6 +326,12 @@ export default function WordSearchGame() {
             🔎 {found.length} of {puzzle.placements.length} found
           </span>
           <span className="rounded-full bg-[#fff0df] px-3 py-1 tabular-nums text-[#9a5221]">⏱ {formatTime(elapsed)}</span>
+          <Link
+            href="/printable-word-search"
+            className="rounded-full border-2 border-[#efc9a8] px-3 py-0.5 text-[#9a5221] transition hover:border-[#ef9b4a] hover:bg-[#ffe4c4]"
+          >
+            🖨️ Printable themes →
+          </Link>
         </div>
       </div>
 

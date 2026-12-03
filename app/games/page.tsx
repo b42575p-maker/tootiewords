@@ -78,6 +78,24 @@ export default function GamesPage() {
           ))}
         </div>
 
+        <Link
+          href="/printable-word-search"
+          className="group mt-8 flex flex-col items-center gap-4 rounded-[1.75rem] border-2 border-dashed border-[#efc9a8] bg-[#fffaf4] p-6 text-left transition duration-200 hover:border-[#ef9b4a] sm:flex-row"
+        >
+          <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-[#fff0df] text-3xl" aria-hidden="true">
+            🖨️
+          </span>
+          <span className="flex-1">
+            <span className="block text-xl font-black text-[#4a2e25]">Printable Word Searches</span>
+            <span className="mt-1 block leading-7 text-[#755d52]">
+              Prefer pencil and paper? Print a themed puzzle for class, a party, or a road trip, with an answer key.
+            </span>
+          </span>
+          <span className="font-hand inline-flex shrink-0 rounded-full border-2 border-[#efc9a8] bg-[#fff0df] px-5 py-3 font-bold text-[#9a5221] transition group-hover:border-[#ef9b4a] group-hover:bg-[#ffe4c4]">
+            Print one &rarr;
+          </span>
+        </Link>
+
         <p className="mt-8 text-[#9a8175]">More games are on the way. 🐱</p>
       </section>
 
