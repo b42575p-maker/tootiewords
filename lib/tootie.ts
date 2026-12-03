@@ -88,6 +88,17 @@ const LINES = {
     "*yawn* Still thinking? Try the Shuffle button.",
   ],
   shareFailed: ["I couldn't copy your result. Try again?"],
+  // Community stats
+  firstPlayers: [
+    "You're one of the first {n} players today! 🐾",
+    "Only {n} players so far today, and you're one of them! 🐾",
+  ],
+  rareWord: [
+    "Only {pct}% of players found {W} today! 🌟",
+    "Ooh, just {pct}% of players spotted {W}! 🌟",
+  ],
+  pounceRare: ["Only {pct}% of players have pounced today! 🏆"],
+  pounceCommon: ["{pct}% of players have pounced today. You're one of them!"],
 };
 
 export type TootieLineKey = keyof typeof LINES;

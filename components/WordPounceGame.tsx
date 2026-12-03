@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
 import {
   FIRST_PUZZLE_DATE,
@@ -21,6 +21,14 @@ import { shareOrCopy } from "@/lib/games";
 import NextPuzzleCountdown from "@/components/NextPuzzleCountdown";
 import TootieBuddy from "@/components/TootieBuddy";
 import { RANK_ACCESSORIES, tootieLine, type TootieMood } from "@/lib/tootie";
+import {
+  MIN_PLAYERS_FOR_PERCENT,
+  fetchStats,
+  percentFound,
+  pouncePercent,
+  sendFinds,
+  type PounceStats,
+} from "@/lib/pounce-stats";
 
 type SavedProgress = {
   found: string[];
@@ -95,12 +103,21 @@ export default function WordPounceGame() {
   const [yesterday, setYesterday] = useState<DailyPuzzle | null | "hidden">("hidden");
   const [gaveUp, setGaveUp] = useState(false);
   const [confirmGiveUp, setConfirmGiveUp] = useState(false);
+  const [community, setCommunity] = useState<PounceStats | null>(null);
+  const beatRef = useRef(0);
 
   // Tootie says something and reacts with a mood animation.
   const say = useCallback((mood: TootieMood, text: string, tone: "good" | "bad" | "info" = "info") => {
     setMessage({ text, tone, mood });
-    setBeat((current) => current + 1);
+    beatRef.current += 1;
+    setBeat(beatRef.current);
     setLastActive(Date.now());
+  }, []);
+
+  // Adds a sentence to what Tootie is saying, if she hasn't moved on yet.
+  const addToLine = useCallback((forBeat: number, extra: string) => {
+    if (beatRef.current !== forBeat) return;
+    setMessage((current) => (current ? { ...current, text: `${current.text} ${extra}` } : current));
   }, []);
 
   // Pick today's puzzle from the player's local date, then switch to the
@@ -139,6 +156,7 @@ export default function WordPounceGame() {
   // Load the puzzle (and any saved progress) whenever the date changes.
   useEffect(() => {
     if (!dateKey) return;
+    const day = dateKey;
     let cancelled = false;
 
     setStatus("loading");
@@ -170,6 +188,14 @@ export default function WordPounceGame() {
       setYesterday("hidden");
       setStats(readStorage<SavedStats>("word-pounce-stats"));
       setStatus("ready");
+
+      // Community stats: count any words already found today (for players
+      // who started before stats existed), or just read today's totals.
+      setCommunity(null);
+      const answersSoFar = savedFound.filter((word) => daily.answers.includes(word));
+      (answersSoFar.length > 0 ? sendFinds(day, answersSoFar) : fetchStats(day)).then((result) => {
+        if (!cancelled) setCommunity(result);
+      });
     });
 
     return () => {
@@ -272,6 +298,29 @@ export default function WordPounceGame() {
         } else {
           say(guess.length >= 5 ? "excited" : "happy", wordLine, "good");
         }
+
+        // Community stats: record the word, then maybe tell the player how
+        // rare it was.
+        if (dateKey) {
+          const forBeat = beatRef.current;
+          const firstWord = score.answersFound === 0;
+          const pounceWords = puzzle.answers.filter((word) => word.length === puzzle.letters.length);
+          sendFinds(dateKey, [guess]).then((latest) => {
+            if (!latest) return;
+            setCommunity(latest);
+            if (latest.players < MIN_PLAYERS_FOR_PERCENT) {
+              if (firstWord && latest.players > 0) addToLine(forBeat, tootieLine("firstPlayers", { n: latest.players }));
+              return;
+            }
+            if (result.pounce) {
+              const pct = pouncePercent(latest, pounceWords);
+              addToLine(forBeat, tootieLine(pct < 50 ? "pounceRare" : "pounceCommon", { pct }));
+              return;
+            }
+            const pct = percentFound(latest, guess);
+            if (pct > 0 && pct <= 15) addToLine(forBeat, tootieLine("rareWord", { pct, W }));
+          });
+        }
         break;
       }
       case "bonus":
@@ -282,7 +331,7 @@ export default function WordPounceGame() {
     }
 
     setSelected([]);
-  }, [found, gaveUp, guess, hints, max, puzzle, rank.name, recordPlay, saveProgress, say]);
+  }, [addToLine, dateKey, found, gaveUp, guess, hints, max, puzzle, rank.name, recordPlay, saveProgress, say, score.answersFound]);
 
   // Tootie dozes off if nothing happens for a while.
   useEffect(() => {
@@ -413,6 +462,18 @@ export default function WordPounceGame() {
           )}
         </div>
       </div>
+
+      {community && community.players > 0 && (
+        <p className="font-hand mt-2 text-sm font-bold text-[#9a5221]">
+          👥{" "}
+          {community.players < MIN_PLAYERS_FOR_PERCENT
+            ? `${community.players} player${community.players === 1 ? "" : "s"} so far today`
+            : `${community.players} players today · ${pouncePercent(
+                community,
+                puzzle.answers.filter((word) => word.length === puzzle.letters.length)
+              )}% found the pounce word`}
+        </p>
+      )}
 
       <div className="mt-3 h-3 overflow-hidden rounded-full bg-[#f6e6d7]" aria-hidden="true">
         <div
