@@ -80,7 +80,18 @@ async function answersFor(day: string, publicDir: string) {
 
 type Result = { status: number; body: Record<string, unknown> };
 
-const disabled: Result = { status: 200, body: { enabled: false } };
+// Stats are optional: on any problem the game plays without them. The short
+// reason code (never passwords or addresses) helps with troubleshooting, and
+// the full error goes to the server log (Airo > Logs > Publish).
+function disabled(reason: string): Result {
+  return { status: 200, body: { enabled: false, reason } };
+}
+
+function failure(where: string, error: unknown): Result {
+  console.error(`[pounce-stats] ${where} failed:`, error);
+  const code = (error as { code?: unknown })?.code;
+  return disabled(typeof code === "string" ? code : error instanceof Error ? error.name : "error");
+}
 
 export async function handleGet(
   url: URL,
@@ -89,7 +100,7 @@ export async function handleGet(
 ): Promise<Result> {
   const day = url.searchParams.get("date") ?? "";
   if (!DATE_PATTERN.test(day)) return { status: 400, body: { error: "Invalid date." } };
-  if (!store) return disabled;
+  if (!store) return disabled("not-configured");
 
   try {
     const stats: CommunityStats = await store.read(day);
@@ -97,8 +108,8 @@ export async function handleGet(
       status: 200,
       body: { enabled: true, recording: isRecordingHost(requestHost(headers)), ...stats },
     };
-  } catch {
-    return disabled;
+  } catch (error) {
+    return failure("read", error);
   }
 }
 
@@ -108,7 +119,7 @@ export async function handlePost(
   store: StatsStore | null,
   publicDir = path.join(process.cwd(), "public")
 ): Promise<Result> {
-  if (!store) return disabled;
+  if (!store) return disabled("not-configured");
 
   const body = (rawBody ?? {}) as { date?: unknown; player?: unknown; words?: unknown };
   const day = typeof body.date === "string" ? body.date : "";
@@ -143,7 +154,7 @@ export async function handlePost(
 
     const stats = await store.read(day);
     return { status: 200, body: { enabled: true, recording, ...stats } };
-  } catch {
-    return disabled;
+  } catch (error) {
+    return failure("record", error);
   }
 }
