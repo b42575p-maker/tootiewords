@@ -48,16 +48,44 @@ async function ensureTables(connection: Connection) {
   tablesReady = true;
 }
 
-// GoDaddy's guide recommends a short-lived connection per request.
-async function withConnection<T>(work: (connection: Connection) => Promise<T>) {
-  const connection = await mysql.createConnection({
+// GoDaddy's database uses MySQL's caching_sha2_password sign-in. Over an
+// encrypted (TLS) connection that just works; without TLS, mysql2 must be
+// allowed to fetch the server's public key. Try TLS first, fall back if the
+// server doesn't offer it, and remember which way worked.
+let useTls: boolean | null = null;
+
+function connectionOptions(tls: boolean) {
+  return {
     host: process.env.DB_HOST,
     port: Number(process.env.DB_PORT || 3306),
     user: process.env.DB_USER,
     password: process.env.DB_PASSWORD,
     database: process.env.DB_NAME,
     connectTimeout: 5000,
-  });
+    // The database is on GoDaddy's private network and its certificate is
+    // usually self-signed, so encrypt without checking who signed it.
+    ...(tls ? { ssl: { rejectUnauthorized: false } } : { allowPublicKeyRetrieval: true }),
+  };
+}
+
+async function connect(): Promise<Connection> {
+  if (useTls !== null) return mysql.createConnection(connectionOptions(useTls));
+
+  try {
+    const connection = await mysql.createConnection(connectionOptions(true));
+    useTls = true;
+    return connection;
+  } catch (error) {
+    console.warn("[pounce-stats] TLS connection failed, trying without TLS:", (error as { code?: string })?.code ?? error);
+    const connection = await mysql.createConnection(connectionOptions(false));
+    useTls = false;
+    return connection;
+  }
+}
+
+// GoDaddy's guide recommends a short-lived connection per request.
+async function withConnection<T>(work: (connection: Connection) => Promise<T>) {
+  const connection = await connect();
 
   try {
     await ensureTables(connection);
