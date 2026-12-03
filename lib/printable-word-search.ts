@@ -1,0 +1,259 @@
+// Content for the printable word search pages (/printable-word-search/...).
+// Each page has its own intro and ideas so the pages are genuinely different.
+// Themes added only for printables live here, NOT in word-search-themes.ts,
+// because adding to that list would reshuffle the daily Word Search themes.
+
+import { WORD_SEARCH_THEMES, type WordSearchTheme } from "@/lib/word-search-themes";
+
+export type PrintableGroup = "Holidays & Seasons" | "Animals & Nature" | "School & Everyday";
+
+export type PrintableWordSearch = {
+  slug: string;
+  title: string;
+  group: PrintableGroup;
+  description: string;
+  intro: string[];
+  ideas: string[];
+  theme: WordSearchTheme;
+};
+
+const PRINTABLE_ONLY_THEMES: WordSearchTheme[] = [
+  {
+    slug: "new-year",
+    name: "New Year's",
+    emoji: "🎉",
+    words: [
+      "PARTY", "CONFETTI", "MIDNIGHT", "FIREWORKS", "COUNTDOWN", "RESOLUTION", "CALENDAR",
+      "CHEERS", "CLOCK", "BALLOON", "TOAST", "JANUARY", "FRESH", "START", "GOALS", "HATS",
+      "NOISEMAKER", "SPARKLER", "CELEBRATE", "DANCE",
+    ],
+  },
+  {
+    slug: "valentines",
+    name: "Valentine's Day",
+    emoji: "💝",
+    words: [
+      "HEART", "CUPID", "ROSES", "CANDY", "CARDS", "HUGS", "FRIEND", "VALENTINE", "CHOCOLATE",
+      "ARROW", "PINK", "RED", "SWEET", "LACE", "GIFT", "FEBRUARY", "SMILE", "KIND", "POEM", "BOUQUET",
+    ],
+  },
+];
+
+function theme(slug: string): WordSearchTheme {
+  const found = [...WORD_SEARCH_THEMES, ...PRINTABLE_ONLY_THEMES].find((item) => item.slug === slug);
+  if (!found) throw new Error(`Unknown word search theme: ${slug}`);
+  return found;
+}
+
+export const PRINTABLE_WORD_SEARCHES: PrintableWordSearch[] = [
+  {
+    slug: "christmas",
+    title: "Christmas Word Search",
+    group: "Holidays & Seasons",
+    description:
+      "Free printable Christmas word search with Santa, reindeer, stockings, and more. Easy, Medium, and Hard versions with an answer key.",
+    intro: [
+      "Santa, reindeer, tinsel, and cookies: this Christmas word search is packed with the words of the season. It's an easy, screen-free activity for the days when everyone is home and waiting for the big day.",
+      "Print the Easy version for young readers who are just learning to spot words, or the Hard version for older kids and grown-ups who like a challenge. Every word runs in a straight line, and the answer key prints on its own page.",
+    ],
+    ideas: [
+      "Slip a copy into each stocking or Christmas card for a little bonus gift.",
+      "Keep a stack on the kids' table during holiday dinner so the wait for dessert goes faster.",
+      "Use it as a calm-down activity on the last school day before winter break.",
+    ],
+    theme: theme("holidays"),
+  },
+  {
+    slug: "winter",
+    title: "Winter Word Search",
+    group: "Holidays & Seasons",
+    description:
+      "Free printable winter word search with snowmen, mittens, sleds, and hot cocoa. Easy, Medium, and Hard levels plus an answer key.",
+    intro: [
+      "Snowmen, mittens, sleds, and a mug of cocoa: this winter word search celebrates everything cozy about the cold months, without mentioning any one holiday. That makes it a good fit for classrooms and groups from every background.",
+      "It works all the way from December to the end of February, so it's a handy one to keep in a folder for snow days and indoor recess.",
+    ],
+    ideas: [
+      "Save a few copies for snow days and indoor recess.",
+      "Pair it with a winter story at reading time, and see who can find the words from the book.",
+      "Bring it to a nursing home or senior center visit. The large Easy grid is easy on the eyes.",
+    ],
+    theme: theme("winter"),
+  },
+  {
+    slug: "new-year",
+    title: "New Year's Word Search",
+    group: "Holidays & Seasons",
+    description:
+      "Free printable New Year's word search with confetti, countdown, fireworks, and resolutions. Three difficulty levels and an answer key.",
+    intro: [
+      "Countdown, confetti, fireworks, and resolutions: this New Year's word search is a fun way to ring in January, whether you're at a family party or back in the classroom after winter break.",
+      "Longer words like RESOLUTION and NOISEMAKER only appear in the Medium and Hard puzzles, so older kids and adults still get a challenge.",
+    ],
+    ideas: [
+      "Keep kids busy while the grown-ups wait for midnight.",
+      "Use it on the first school day of January, then have students write one resolution of their own.",
+      "Race a friend: print two copies and see who finds every word first.",
+    ],
+    theme: theme("new-year"),
+  },
+  {
+    slug: "valentines-day",
+    title: "Valentine's Day Word Search",
+    group: "Holidays & Seasons",
+    description:
+      "Free printable Valentine's Day word search with hearts, Cupid, cards, and candy. Kid-friendly, with Easy to Hard versions and an answer key.",
+    intro: [
+      "Hearts, Cupid, roses, and candy: this Valentine's Day word search is sweet without being mushy, which makes it just right for classroom parties.",
+      "Words like FRIEND, KIND, and SMILE keep the focus on friendship, so every student can enjoy it. Print the answer key on the second page for quick checking.",
+    ],
+    ideas: [
+      "Add it to classroom Valentine's party stations alongside cards and crafts.",
+      "Tuck a copy into a lunchbox with a valentine note.",
+      "Use the word list as a jumping-off point for writing a short friendship poem.",
+    ],
+    theme: theme("valentines"),
+  },
+  {
+    slug: "zoo-animals",
+    title: "Zoo Animals Word Search",
+    group: "Animals & Nature",
+    description:
+      "Free printable zoo animals word search with lions, giraffes, pandas, and sloths. Easy, Medium, and Hard grids with an answer key.",
+    intro: [
+      "Lions, giraffes, pandas, and sloths: this zoo animals word search is a favorite with young animal fans, and the mix of short and long names makes it good spelling practice too.",
+      "It's a great warm-up before a zoo field trip, or a way to keep the fun going on the drive home.",
+    ],
+    ideas: [
+      "Before a zoo trip, have kids circle the animals they hope to see.",
+      "After finding each word, ask students to sort the animals by continent or by what they eat.",
+      "Make it a car game: print a few and hand them out for the ride.",
+    ],
+    theme: theme("zoo"),
+  },
+  {
+    slug: "ocean",
+    title: "Ocean Word Search",
+    group: "Animals & Nature",
+    description:
+      "Free printable ocean word search with whales, sharks, coral, and starfish. Under-the-sea fun in Easy, Medium, and Hard, plus an answer key.",
+    intro: [
+      "Dive in to find whales, sharks, coral, and starfish in this under-the-sea word search. It mixes sea creatures with ocean words like TIDE, REEF, and ANCHOR.",
+      "Long words like JELLYFISH and STARFISH make the Hard puzzle a real hunt, while the Easy grid keeps things simple for beginning readers.",
+    ],
+    ideas: [
+      "Use it alongside an ocean or marine life science unit.",
+      "Bring a few copies on a beach trip for downtime under the umbrella.",
+      "Challenge kids to draw three of the creatures after they find them.",
+    ],
+    theme: theme("ocean"),
+  },
+  {
+    slug: "farm-animals",
+    title: "Farm Word Search",
+    group: "Animals & Nature",
+    description:
+      "Free printable farm word search with cows, pigs, tractors, and barns. A kid-friendly puzzle in three difficulty levels with an answer key.",
+    intro: [
+      "Cows, pigs, hens, and tractors: this farm word search mixes barnyard animals with the things you'd find around a working farm, from the silo to the pasture.",
+      "The short animal names make the Easy version a great first word search for preschool and kindergarten readers.",
+    ],
+    ideas: [
+      "Pair it with a farm storybook, and have kids make the animal sounds as they find each one.",
+      "Use it before a visit to a petting zoo, farm stand, or county fair.",
+      "Sort the found words into two lists: animals, and everything else on the farm.",
+    ],
+    theme: theme("farm"),
+  },
+  {
+    slug: "pets",
+    title: "Pets Word Search",
+    group: "Animals & Nature",
+    description:
+      "Free printable pets word search with puppies, kittens, hamsters, and goldfish. Easy, Medium, and Hard puzzles with an answer key.",
+    intro: [
+      "Puppies, kittens, hamsters, and goldfish: this pets word search is made for kids who love animals (and Tootie the cat approves). It also includes pet-care words like LEASH, FETCH, and VET.",
+      "It's a nice way to start a conversation about how to care for a pet, or which pet your family would choose.",
+    ],
+    ideas: [
+      "Have kids put a star next to the pet they'd most like to have.",
+      "Use it with a lesson about responsible pet care.",
+      "Bring it along to the vet's waiting room.",
+    ],
+    theme: theme("pets"),
+  },
+  {
+    slug: "space",
+    title: "Space Word Search",
+    group: "Animals & Nature",
+    description:
+      "Free printable space word search with planets, comets, rockets, and astronauts. Easy, Medium, and Hard versions plus an answer key.",
+    intro: [
+      "Planets, comets, rockets, and astronauts: this outer space word search covers the solar system and beyond, with words like GALAXY, NEBULA, and ECLIPSE.",
+      "ASTRONAUT is the longest word, and it only fits in the Medium and Hard grids, so save it for your space experts.",
+    ],
+    ideas: [
+      "Use it with a solar system lesson, and have students put the planets they find in order from the sun.",
+      "Hand it out on a night when you're planning to go stargazing.",
+      "Pair it with a library book about astronauts or the Moon landing.",
+    ],
+    theme: theme("space"),
+  },
+  {
+    slug: "weather",
+    title: "Weather Word Search",
+    group: "Animals & Nature",
+    description:
+      "Free printable weather word search with rain, snow, thunder, and rainbows. Three difficulty levels with an answer key.",
+    intro: [
+      "Rain, snow, thunder, and rainbows: this weather word search fits any season and pairs perfectly with a science lesson or a daily weather chart.",
+      "Words like DRIZZLE, FORECAST, and LIGHTNING give older students something to hunt for in the Hard version.",
+    ],
+    ideas: [
+      "Use it during a weather unit, and have kids circle the weather they saw this week.",
+      "Save it for a rainy indoor recess.",
+      "After the puzzle, ask kids to write tomorrow's forecast using three of the words.",
+    ],
+    theme: theme("weather"),
+  },
+  {
+    slug: "back-to-school",
+    title: "School Word Search",
+    group: "School & Everyday",
+    description:
+      "Free printable school word search with pencils, crayons, recess, and the library. Great for the first week of school. Answer key included.",
+    intro: [
+      "Pencils, crayons, recess, and the library: this school word search is a gentle first-week activity that gets students settled and reading.",
+      "It works for early finishers all year long, and the three levels let one sheet stretch from first grade to middle school.",
+    ],
+    ideas: [
+      "Hand it out on the first day while you take attendance.",
+      "Keep copies in an early-finisher folder.",
+      "Leave it in sub plans as an easy, quiet activity.",
+    ],
+    theme: theme("school"),
+  },
+  {
+    slug: "birthday",
+    title: "Birthday Word Search",
+    group: "School & Everyday",
+    description:
+      "Free printable birthday party word search with cake, candles, balloons, and presents. A fun party activity with an answer key.",
+    intro: [
+      "Cake, candles, balloons, and presents: this birthday word search is an easy party activity that keeps guests busy while the pizza is on its way.",
+      "Print the Easy version for younger guests and the Hard version for older siblings, so everyone can play at the same time.",
+    ],
+    ideas: [
+      "Set copies out on the party table as an icebreaker.",
+      "Turn it into a race, with a small prize for the first person to find every word.",
+      "Celebrate a classmate's birthday with a quick puzzle break.",
+    ],
+    theme: theme("birthday"),
+  },
+];
+
+export const PRINTABLE_GROUPS: PrintableGroup[] = ["Holidays & Seasons", "Animals & Nature", "School & Everyday"];
+
+export function printableBySlug(slug: string) {
+  return PRINTABLE_WORD_SEARCHES.find((item) => item.slug === slug) ?? null;
+}

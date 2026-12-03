@@ -1823,3 +1823,92 @@ img {
     animation: none !important;
   }
 }
+
+/* ---------- Printable word searches ---------- */
+.screen-hidden {
+  display: none;
+}
+
+@media print {
+  @page {
+    size: letter;
+    margin: 0.5in;
+  }
+
+  .print-hide,
+  .no-print,
+  header,
+  footer,
+  ins.adsbygoogle {
+    display: none !important;
+  }
+
+  html,
+  body,
+  main {
+    background: #fff !important;
+  }
+
+  .print-plain {
+    border: 0 !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    background: #fff !important;
+  }
+
+  .print-sheet {
+    display: block !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    color: #000 !important;
+  }
+
+  .print-sheet h2 {
+    font-size: 24pt;
+    color: #000 !important;
+  }
+
+  .print-answer-page {
+    break-before: page;
+    page-break-before: always;
+  }
+
+  /* "Print answer key" unticked */
+  .print-sheet.no-print {
+    display: none !important;
+  }
+
+  .print-grid {
+    margin-top: 0.15in;
+  }
+
+  .print-grid .print-cell {
+    width: var(--print-cell) !important;
+    height: var(--print-cell) !important;
+    font-size: calc(var(--print-cell) * 0.55) !important;
+    border-color: #999 !important;
+    color: #000 !important;
+    background: #fff !important;
+  }
+
+  .print-grid .print-cell.print-answer {
+    background: #d9d9d9 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .print-words {
+    margin-top: 0.25in !important;
+    font-size: 14pt;
+  }
+
+  .print-words li {
+    color: #000 !important;
+  }
+
+  .print-footer {
+    margin-top: 0.25in !important;
+    color: #444 !important;
+  }
+}

@@ -134,6 +134,11 @@ export default function WordSearchPage() {
             Tap <strong>Print</strong> to get a clean black-and-white copy of the
             puzzle with a checklist of words. Printed puzzles are great for
             classrooms, waiting rooms, road trips, and anyone who prefers a pencil.
+            For holiday and classroom themes with answer keys, see{" "}
+            <Link href="/printable-word-search" className="font-bold text-[#d8741e] hover:underline">
+              Tootie&apos;s printable word searches
+            </Link>
+            .
           </P>
 
           <H2>Word Search Tips</H2>

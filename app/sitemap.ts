@@ -1,5 +1,7 @@
 ﻿import type { MetadataRoute } from "next";
 
+import { PRINTABLE_WORD_SEARCHES } from "@/lib/printable-word-search";
+
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = "https://tootiewords.com";
 
@@ -231,7 +233,20 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
   ];
 
-  return routes.map((route) => ({
+  const printableRoutes = [
+    {
+      path: "/printable-word-search",
+      changeFrequency: "monthly" as const,
+      priority: 0.8,
+    },
+    ...PRINTABLE_WORD_SEARCHES.map((item) => ({
+      path: `/printable-word-search/${item.slug}`,
+      changeFrequency: "monthly" as const,
+      priority: 0.7,
+    })),
+  ];
+
+  return [...routes, ...printableRoutes].map((route) => ({
     url: `${baseUrl}${route.path}`,
     lastModified: new Date(),
     changeFrequency: route.changeFrequency,

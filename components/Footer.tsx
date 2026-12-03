@@ -49,6 +49,10 @@ export default function Footer() {
               Word Search
             </Link>
 
+            <Link href="/printable-word-search">
+              Printables
+            </Link>
+
             <Link href="/word-unscrambler">
               Word Unscrambler
             </Link>
