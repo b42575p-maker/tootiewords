@@ -21,6 +21,8 @@ type LengthContent = {
   strategyText: string;
   exampleTitle: string;
   exampleText: string;
+  usesTitle: string;
+  usesText: string[];
 };
 
 const frequencyEntries =
@@ -79,6 +81,12 @@ function getLengthContent(
           "Example Four-Letter Search",
         exampleText:
           "Suppose you need a four-letter word that begins with S and contains A. Set Starts With to S and Contains to A. If you also know that the word cannot use T or R, add those to Exclude Letters. Each clue removes possibilities without requiring you to guess the entire word.",
+        usesTitle:
+          "Where Four-Letter Words Come Up",
+        usesText: [
+          "Four-letter words are the workhorses of word games. Crossword grids are full of short four-letter slots, and in Boggle they are often the quickest points on the board. In Scrabble, a short word on a bonus square can outscore a long one: QUIZ is worth 22 points before any bonuses.",
+          "Many TootieWords games start here too. Unscramble Sprint opens with four-letter words before moving up to five and six, and the warm-up round of Missing Letter uses everyday four-letter words.",
+        ],
       };
 
     case 5:
@@ -97,6 +105,12 @@ function getLengthContent(
           "Example Five-Letter Search",
         exampleText:
           "Imagine you know the second letter is A, the word also contains R, and it cannot contain E, I, or O. Put A in position two, enter R in Contains, and add EIO to Exclude Letters. The finder will keep only words that satisfy all of those clues at the same time.",
+        usesTitle:
+          "Five-Letter Words and Wordle",
+        usesText: [
+          "Five letters is the length that Wordle made famous, along with the many daily puzzles inspired by it. You get six guesses, and each one tells you which letters are in the right spot, which are in the word but somewhere else, and which aren't in the word at all.",
+          "That is exactly how the filters on this page are organized. Green letters go in the position boxes, yellow letters go in Contains, and gray letters go in Exclude Letters. For opening guesses, see our guide to the best Wordle starting words.",
+        ],
       };
 
     case 6:
@@ -115,6 +129,12 @@ function getLengthContent(
           "Example Six-Letter Search",
         exampleText:
           "If you need a six-letter word beginning with C and ending in ER, enter C in Starts With and ER in Ends With. If you also know the word contains an A, add A to Contains. You can continue adding clues until the result list becomes manageable.",
+        usesTitle:
+          "Where Six-Letter Words Come Up",
+        usesText: [
+          "Six letters is a common length for anagram games. TextTwist-style puzzles hand you six letters and ask you to find every word hidden inside them, and the six-letter word that uses them all is the big prize. It is also the last and hardest stretch of Unscramble Sprint.",
+          "At this length, word endings start to do a lot of the work. If your six letters include I, N, and G, or E and R, try setting those aside as an ending and solving the shorter puzzle that is left.",
+        ],
       };
 
     case 7:
@@ -133,6 +153,12 @@ function getLengthContent(
           "Example Seven-Letter Search",
         exampleText:
           "Suppose you need a seven-letter word beginning with P, containing L and A, and ending in G. Enter P in Starts With, LA in Contains, and G in Ends With. If another letter has already been ruled out, add it to Exclude Letters to tighten the search further.",
+        usesTitle:
+          "Seven-Letter Words and Scrabble Bingos",
+        usesText: [
+          "In Scrabble and Words With Friends, you hold seven tiles. Play all seven at once and Scrabble gives you a 50-point bonus, called a bingo. Strong players keep common letters like E, R, S, T, and I on their rack because they combine into so many seven-letter words.",
+          "Seven is also the magic number in Tootie's Word Pounce and other Spelling Bee-style games, where every puzzle hides at least one word that uses all seven letters. Finding it usually means spotting a familiar ending first.",
+        ],
       };
 
     case 8:
@@ -151,6 +177,12 @@ function getLengthContent(
           "Example Eight-Letter Search",
         exampleText:
           "If an eight-letter word starts with RE and you know it also contains A and T, begin with RE in Starts With and AT in Contains. Add an ending or exact-position clue if you have one. Each additional confirmed detail makes the search more specific.",
+        usesTitle:
+          "Eight-Letter Words in Word Games",
+        usesText: [
+          "Eight-letter words are how many Scrabble bingos really happen. You only hold seven tiles, so to use all of them you often have to build through a letter that is already on the board, which makes an eight-letter word.",
+          "Long crossword answers often run eight letters or more, and there a single confirmed ending can unlock the whole entry. Prefixes like RE and UN and endings like ING and ERS are especially common at this length, so they are good pieces to try first.",
+        ],
       };
 
     default:
@@ -167,6 +199,8 @@ function getLengthContent(
           "Refine Your Search",
         exampleText:
           "Add clues one at a time and watch the result list become more focused.",
+        usesTitle: `Using ${wordLength}-Letter Words`,
+        usesText: [],
       };
   }
 }
@@ -377,24 +411,14 @@ export default function WordLengthPage({
           </h2>
 
           <p className="mt-4 leading-8 text-[#755d52]">
-            If you have a set of letters, like tiles from a word game, and want
-            every {wordLength}-letter word they can make, use{" "}
+            Have a set of letters, like tiles from a word game? Open{" "}
             <Link
               href="/words-from-letters"
               className="font-bold text-[#d8617f] underline decoration-[#ef9ab2] underline-offset-4"
             >
               Words From Letters
             </Link>{" "}
-            or the{" "}
-            <Link
-              href="/word-unscrambler"
-              className="font-bold text-[#d8617f] underline decoration-[#ef9ab2] underline-offset-4"
-            >
-              Word Unscrambler
-            </Link>{" "}
-            then open More filters and set Word Length to {wordLength} letters.
-            If you only know a few letters the word must contain, enter them in
-            Contains above.
+            and set Word Length to {wordLength} under More filters.
           </p>
 
           <p className="mt-4 leading-8 text-[#755d52]">
@@ -447,24 +471,19 @@ export default function WordLengthPage({
             {content.exampleText}
           </p>
 
-          <h2 className="mt-10 text-2xl font-black text-[#4a2e25]">
-            How the Filters Work
-          </h2>
+          {content.usesText.length > 0 && (
+            <>
+              <h2 className="mt-10 text-2xl font-black text-[#4a2e25]">
+                {content.usesTitle}
+              </h2>
 
-          <p className="mt-4 leading-8 text-[#755d52]">
-            <strong>Starts With</strong> keeps words
-            that begin with the letters you enter.{" "}
-            <strong>Ends With</strong> does the same
-            for the end of the word.{" "}
-            <strong>Contains</strong> requires the
-            letters you enter to appear somewhere
-            in the word, while{" "}
-            <strong>Exclude Letters</strong> removes
-            words containing letters you know cannot
-            be used. Exact-position boxes are useful
-            when you already know where a particular
-            letter belongs.
-          </p>
+              {content.usesText.map((paragraph) => (
+                <p key={paragraph.slice(0, 30)} className="mt-4 leading-8 text-[#755d52]">
+                  {paragraph}
+                </p>
+              ))}
+            </>
+          )}
 
           {wordLength === 5 && (
             <>
@@ -617,12 +636,6 @@ export default function WordLengthPage({
             Browse Words by Length
           </h2>
 
-          <p className="mt-4 leading-8 text-[#755d52]">
-            Looking for a different word length?
-            Jump directly to another list and use
-            the same filters to narrow its results.
-          </p>
-
           <div className="mt-5 flex flex-wrap gap-3">
             {[4, 5, 6, 7, 8].map((length) => (
               <Link
@@ -642,15 +655,6 @@ export default function WordLengthPage({
           <h2 className="mt-10 text-2xl font-black text-[#4a2e25]">
             More TootieWords Tools
           </h2>
-
-          <p className="mt-4 leading-8 text-[#755d52]">
-            If word length is not your main clue,
-            try one of the broader TootieWords
-            tools. You can unscramble a set of
-            letters, look for anagrams, or find
-            words that can be made from the letters
-            you have available.
-          </p>
 
           <div className="mt-5 flex flex-wrap gap-3">
             <Link

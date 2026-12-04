@@ -103,6 +103,13 @@ export default async function PrintableWordSearchPage({ params }: { params: Prom
             </p>
           ))}
 
+          <H2>{item.background.heading}</H2>
+          {item.background.paragraphs.map((paragraph) => (
+            <p key={paragraph.slice(0, 30)} className="mt-4 leading-8 text-[#5f4a40]">
+              {paragraph}
+            </p>
+          ))}
+
           <H2>Ideas for Using It</H2>
           <ul className="mt-4 list-disc space-y-2 pl-6 leading-8 text-[#5f4a40] marker:text-[#ef9b4a]">
             {item.ideas.map((idea) => (
@@ -112,8 +119,9 @@ export default async function PrintableWordSearchPage({ params }: { params: Prom
 
           <H2>Every Word in This Theme</H2>
           <p className="mt-4 leading-8 text-[#5f4a40]">
-            Each puzzle uses 8 to 12 of these {item.theme.words.length} words, depending on the level. Tap{" "}
-            <strong>New puzzle</strong> for a different mix.
+            This theme has {item.theme.words.length} words, from{" "}
+            {Math.min(...item.theme.words.map((w) => w.length))} to{" "}
+            {Math.max(...item.theme.words.map((w) => w.length))} letters long.
           </p>
           <div className="mt-4 flex flex-wrap gap-2">
             {[...item.theme.words].sort().map((word) => (
@@ -126,13 +134,13 @@ export default async function PrintableWordSearchPage({ params }: { params: Prom
             ))}
           </div>
 
-          <H2>How to Print</H2>
-          <ul className="mt-4 list-disc space-y-2 pl-6 leading-8 text-[#5f4a40] marker:text-[#ef9b4a]">
-            <li>Pick <strong>Easy</strong> (across and down), <strong>Medium</strong> (adds diagonals), or <strong>Hard</strong> (any direction, even backward).</li>
-            <li>Tap <strong>Print this puzzle</strong>. Only the puzzle prints, in black and white, sized for a full sheet of letter paper.</li>
-            <li>The answer key prints on a second page. Uncheck <strong>Print answer key</strong> to leave it out.</li>
-            <li>Need different copies for a class? Tap <strong>New puzzle</strong> before printing each one.</li>
-          </ul>
+          <p className="mt-8 leading-8 text-[#5f4a40]">
+            Printing tips and level details are on the{" "}
+            <Link href="/printable-word-search" className="font-bold text-[#d8741e] hover:underline">
+              printable word searches page
+            </Link>
+            .
+          </p>
 
           {sameGroup.length > 0 && (
             <>
@@ -156,19 +164,10 @@ export default async function PrintableWordSearchPage({ params }: { params: Prom
             ))}
           </div>
 
-          <div className="mt-10 rounded-[1.5rem] border-2 border-[#efd3ba] bg-[#fffaf4] p-6">
-            <p className="leading-7 text-[#6f5549]">
-              Prefer to play on a screen? Tootie posts a new themed word search every day that you can solve
-              online with your finger or mouse.
-            </p>
-            <div className="mt-4 flex flex-wrap gap-3">
-              <Link href="/word-search" className={pillLink}>
-                Play today&apos;s word search &rarr;
-              </Link>
-              <Link href="/printable-word-search" className={pillLink}>
-                All printables &rarr;
-              </Link>
-            </div>
+          <div className="mt-10 flex flex-wrap gap-3">
+            <Link href="/word-search" className={pillLink}>
+              Play today&apos;s word search online &rarr;
+            </Link>
           </div>
         </div>
       </article>

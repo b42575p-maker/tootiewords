@@ -9,7 +9,7 @@ import TodaysPuzzles from "@/components/TodaysPuzzles";
 import PrintablesPromo from "@/components/PrintablesPromo";
 
 export const metadata: Metadata = {
-  title: "Free Word Finder & Letter Unscrambler",
+  title: { absolute: "TootieWords – Free Word Finder, Unscrambler & Daily Word Games" },
   description:
     "Find words from scrambled letters and solve anagrams with TootieWords' free word finder, then play today's free daily puzzles: Word Pounce, Word Search, and Word Ladder.",
   alternates: {
@@ -47,8 +47,8 @@ export default function Home() {
                 </div>
 
                 <p className="hero-description">
-                  Find words, solve anagrams, and explore the magic hidden in
-                  letters with TootieWords — your friendly word game helper.
+                  Find words, solve anagrams, and play free daily word puzzles
+                  with Tootie, your friendly word game helper.
                 </p>
 
                 <div className="hero-note hidden sm:block">

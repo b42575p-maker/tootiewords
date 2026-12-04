@@ -109,6 +109,57 @@ export default function GamesPage() {
             the same for everyone, so they are easy to share and compare with
             friends and family.
           </p>
+          <h2 className="mt-10 text-2xl font-black text-[#4a2e25] sm:text-3xl">Which Game Should You Play?</h2>
+          <ul className="mt-4 list-disc space-y-2 pl-6 leading-8 text-[#5f4a40] marker:text-[#ef9b4a]">
+            <li>
+              <strong>Got one minute?</strong> Try 
+              <Link href="/unscramble-sprint" className="font-bold text-[#d8741e] hover:underline">Unscramble Sprint</Link>. You have 60 seconds to
+              unscramble as many words as you can, starting with short words and working up to six letters.
+            </li>
+            <li>
+              <strong>Coffee break?</strong> 
+              <Link href="/word-pounce" className="font-bold text-[#d8741e] hover:underline">Word Pounce</Link> gives you 7 letters and asks how many words
+              you can make. Every puzzle hides at least one word that uses all seven, called the pounce word.
+            </li>
+            <li>
+              <strong>Like logic puzzles?</strong> 
+              <Link href="/word-ladder" className="font-bold text-[#d8741e] hover:underline">Word Ladder</Link> asks you to turn one word into another by
+              changing a single letter at a time. Try to match par, the fewest steps it can be done in.
+            </li>
+            <li>
+              <strong>Playing with kids?</strong> Start with 
+              <Link href="/word-search" className="font-bold text-[#d8741e] hover:underline">Word Search</Link> on Easy, where words only run across and down,
+              or the warm-up round of <Link href="/missing-letter" className="font-bold text-[#d8741e] hover:underline">Missing Letter</Link>, which uses
+              everyday four-letter words.
+            </li>
+            <li>
+              <strong>Miss Hangman?</strong> 
+              <Link href="/letter-guess" className="font-bold text-[#d8741e] hover:underline">Letter Guess</Link> works the same way, but there&apos;s no
+              gallows. Six wrong letters and Tootie knocks her ball of yarn off the table.
+            </li>
+          </ul>
+
+          <h2 className="mt-10 text-2xl font-black text-[#4a2e25] sm:text-3xl">Daily Puzzles and Unlimited Games</h2>
+          <p className="mt-4 leading-8 text-[#5f4a40]">
+            Word Pounce, Word Ladder, and the daily Word Search change at midnight, and everyone gets the same
+            puzzle on the same day. That makes them easy to talk about with friends: when you finish, tap Share
+            to send a spoiler-free emoji summary of how you did, a lot like Wordle results.
+          </p>
+          <p className="mt-4 leading-8 text-[#5f4a40]">
+            The other games never run out. Unscramble Sprint, Letter Guess, and Missing Letter deal a fresh
+            round every time you play, and Word Search and Word Ladder both offer extra puzzles
+            beyond the daily one. Your progress and best scores are saved in your browser, so you can close
+            the page and pick up where you left off. There is nothing to download and no account to create.
+          </p>
+
+          <h2 className="mt-10 text-2xl font-black text-[#4a2e25] sm:text-3xl">Meet Tootie</h2>
+          <p className="mt-4 leading-8 text-[#5f4a40]">
+            The site is named after Tootie, a tortoiseshell cat, and she shows up throughout the games. In Word
+            Pounce she cheers on good finds, swats at the letters when you shuffle, dozes off if you wander
+            away, and earns a new accessory every time you reach a higher rank, from a ball of yarn all the way
+            up to a crown. In Letter Guess, every wrong letter nudges her yarn closer to the edge of the table.
+          </p>
+
           <h2 className="mt-10 text-2xl font-black text-[#4a2e25] sm:text-3xl">Need Help With Another Game?</h2>
           <p className="mt-4 leading-8 text-[#5f4a40]">
             Playing Scrabble, Words With Friends, Wordle, or a crossword? Tootie&apos;s

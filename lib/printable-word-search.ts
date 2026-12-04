@@ -14,6 +14,7 @@ export type PrintableWordSearch = {
   description: string;
   intro: string[];
   ideas: string[];
+  background: { heading: string; paragraphs: string[] };
   theme: WordSearchTheme;
 };
 
@@ -45,7 +46,7 @@ function theme(slug: string): WordSearchTheme {
   return found;
 }
 
-export const PRINTABLE_WORD_SEARCHES: PrintableWordSearch[] = [
+const PRINTABLES: Omit<PrintableWordSearch, "background">[] = [
   {
     slug: "christmas",
     title: "Christmas Word Search",
@@ -251,6 +252,100 @@ export const PRINTABLE_WORD_SEARCHES: PrintableWordSearch[] = [
     theme: theme("birthday"),
   },
 ];
+
+// A short, theme-specific background section for each page, so every page
+// teaches something of its own instead of repeating the same printing tips.
+const BACKGROUND: Record<string, PrintableWordSearch["background"]> = {
+  christmas: {
+    heading: "The Stories Behind the Christmas Words",
+    paragraphs: [
+      "Many of the words in this puzzle are older than they look. TINSEL was first made in Germany in the 1600s from thin strips of real silver, which is why it sparkled so brightly by candlelight. A CAROL was originally a circle dance with singing, long before it meant a song alone.",
+      "Hanging a STOCKING comes from a story about Saint Nicholas, who was said to drop coins down a chimney that landed in socks drying by the fire. And Santa's REINDEER got their famous names in the 1823 poem \"A Visit from St. Nicholas,\" better known as \"'Twas the Night Before Christmas.\"",
+    ],
+  },
+  winter: {
+    heading: "Cold-Weather Facts to Share",
+    paragraphs: [
+      "Every snowflake grows with six sides or six points, because of the way water molecules lock together when they freeze. MITTENS really are warmer than gloves, since your fingers share their heat instead of each one warming up alone.",
+      "IGLOO comes from the Inuit word for a house of any kind, not just one made of snow. And if you picture a PENGUIN sliding past a polar bear, think again: almost all penguins live south of the equator, while polar bears live in the far north.",
+    ],
+  },
+  "new-year": {
+    heading: "Why We Celebrate the Way We Do",
+    paragraphs: [
+      "JANUARY is named after Janus, the Roman god of doorways and new beginnings, who was shown with two faces: one looking back at the old year and one looking ahead. That idea is still behind every New Year's RESOLUTION.",
+      "People have made New Year's promises for thousands of years. The ancient Babylonians promised their gods they would return borrowed tools and pay off debts. The word CONFETTI comes from Italian, where it first meant small sugared sweets that were tossed at parades and parties.",
+    ],
+  },
+  "valentines-day": {
+    heading: "A Little Valentine's Day History",
+    paragraphs: [
+      "CUPID comes from Roman stories, where he was the son of Venus and carried a bow with magic arrows. In Greek myths the same character was called Eros.",
+      "Handmade valentines have been around for centuries, but in the 1840s a young woman in Massachusetts named Esther Howland started selling lacy paper CARDS decorated with ribbon. They were so popular that she is often called the Mother of the American Valentine. In many classrooms today, everyone makes a card for every classmate, which is why this puzzle includes words like FRIEND and KIND.",
+    ],
+  },
+  "zoo-animals": {
+    heading: "Fun Facts About the Animals in This Puzzle",
+    paragraphs: [
+      "The GIRAFFE is the tallest land animal, and the CHEETAH is the fastest, able to sprint about 70 miles per hour in short bursts. A SLOTH moves so slowly that tiny green algae can grow in its fur, which helps it hide in the trees.",
+      "In the wild, the LEMUR lives only on the island of Madagascar. Every ZEBRA has its own stripe pattern, a little like a fingerprint. And even though people call them koala bears, a KOALA is not a BEAR at all. It is a marsupial that carries its baby in a pouch, like a kangaroo.",
+    ],
+  },
+  ocean: {
+    heading: "Ocean Facts for Curious Kids",
+    paragraphs: [
+      "The ocean covers about 71 percent of Earth's surface, and scientists have explored only a small part of it. An OCTOPUS has three hearts and blue blood, and it can squeeze through any gap bigger than its beak.",
+      "Many scientists now call starfish \"sea stars,\" because they aren't fish at all. A JELLYFISH has no brain, no heart, and no bones. And a DOLPHIN may live in the sea, but it is a mammal that has to swim up to the surface to breathe air, just like a WHALE.",
+    ],
+  },
+  "farm-animals": {
+    heading: "What's Happening Around the Farm",
+    paragraphs: [
+      "A COW has one stomach with four compartments, which helps it break down tough grass. It even brings food back up to chew again, which is called chewing its cud. A GOAT has rectangle-shaped pupils that let it see almost all the way around without turning its head.",
+      "Pigs roll in mud because they can't sweat much, and the cool mud keeps them from overheating. A SILO stores feed, like chopped corn, so the animals have plenty to eat through the winter. And a HEN can lay an egg almost every day, no ROOSTER required.",
+    ],
+  },
+  pets: {
+    heading: "Pet Facts Kids Love",
+    paragraphs: [
+      "A HAMSTER carries extra food in stretchy cheek pouches and saves it for later. A RABBIT's front teeth never stop growing, so it needs hay and chew toys to keep them worn down.",
+      "A GOLDFISH can remember things for months, not just a few seconds like the old saying claims. A FERRET may sleep 14 hours a day or more. And a GERBIL comes from the deserts of Asia and Africa, which is why it needs very little water and loves to dig.",
+    ],
+  },
+  space: {
+    heading: "Space Facts to Go With the Puzzle",
+    paragraphs: [
+      "Mercury is the closest planet to the Sun, but VENUS is the hottest, because its thick clouds trap heat like a blanket. MARS looks red because its dust is full of iron oxide, the same thing as rust.",
+      "JUPITER is so big that all the other planets could fit inside it. SATURN is made mostly of gas and is lighter for its size than water. A COMET is a ball of ice, rock, and dust, and its glowing tail always points away from the Sun. When a METEOR survives its trip through the air and lands on the ground, it becomes a meteorite.",
+    ],
+  },
+  weather: {
+    heading: "How the Weather Words Work",
+    paragraphs: [
+      "LIGHTNING heats the air around it to about five times hotter than the surface of the Sun, and that sudden heat makes the boom we call THUNDER. To guess how far away a storm is, count the seconds between the flash and the thunder, then divide by five to get the distance in miles.",
+      "HAIL forms when strong winds inside a storm cloud carry raindrops up into freezing air again and again, adding a new layer of ice each time. To see a RAINBOW, the Sun has to be behind you and the rain in front of you.",
+    ],
+  },
+  "back-to-school": {
+    heading: "Where School Supplies Came From",
+    paragraphs: [
+      "A PENCIL has never had any lead in it. The gray part is graphite mixed with clay, and the more clay, the lighter the line. Before rubber erasers were common, people rubbed out pencil marks with balls of soft bread.",
+      "Crayola sold its first box of crayons in 1903, with eight colors for a nickel. And LIBRARY comes from the Latin word liber, which means book, so a library is simply a place for books.",
+    ],
+  },
+  birthday: {
+    heading: "Birthday Traditions From Around the World",
+    paragraphs: [
+      "Putting CANDLES on a birthday CAKE is often traced to children's birthday parties in Germany in the 1700s. The tune of \"Happy Birthday to You\" started as \"Good Morning to All,\" a classroom song written by two sisters, Mildred and Patty Hill, in 1893.",
+      "The rubber BALLOON was first made by the scientist Michael Faraday in 1824 for his experiments, long before it became a party decoration. A PINATA filled with candy is a big part of birthday parties in Mexico, and the tradition has spread to parties all over the world.",
+    ],
+  },
+};
+
+export const PRINTABLE_WORD_SEARCHES: PrintableWordSearch[] = PRINTABLES.map((item) => ({
+  ...item,
+  background: BACKGROUND[item.slug],
+}));
 
 export const PRINTABLE_GROUPS: PrintableGroup[] = ["Holidays & Seasons", "Animals & Nature", "School & Everyday"];
 
