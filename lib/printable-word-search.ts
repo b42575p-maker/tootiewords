@@ -38,6 +38,42 @@ const PRINTABLE_ONLY_THEMES: WordSearchTheme[] = [
       "ARROW", "PINK", "RED", "SWEET", "LACE", "GIFT", "FEBRUARY", "SMILE", "KIND", "POEM", "BOUQUET",
     ],
   },
+  {
+    slug: "mlk-day",
+    name: "Martin Luther King Jr. Day",
+    emoji: "🕊️",
+    words: [
+      "KING", "DREAM", "PEACE", "HOPE", "MARCH", "SPEECH", "LEADER", "JUSTICE", "FREEDOM", "EQUALITY",
+      "UNITY", "COURAGE", "KINDNESS", "SERVICE", "VOTE", "FAIRNESS", "NONVIOLENCE", "FRIENDSHIP", "ATLANTA", "NOBEL",
+    ],
+  },
+  {
+    slug: "groundhog-day",
+    name: "Groundhog Day",
+    emoji: "🦫",
+    words: [
+      "GROUNDHOG", "SHADOW", "BURROW", "WINTER", "SPRING", "FEBRUARY", "PREDICT", "WEEKS", "SUNNY", "CLOUDY",
+      "PHIL", "WEATHER", "HIBERNATE", "WOODCHUCK", "MARMOT", "TUNNEL", "FORECAST", "SNOW", "DIG", "WAKE",
+    ],
+  },
+  {
+    slug: "lunar-new-year",
+    name: "Lunar New Year",
+    emoji: "🏮",
+    words: [
+      "LANTERN", "DRAGON", "FIREWORKS", "DUMPLINGS", "FAMILY", "RED", "LUCK", "ENVELOPE", "PARADE", "DANCE",
+      "ZODIAC", "MOON", "SPRING", "GOAT", "FEAST", "NOODLES", "ORANGES", "FORTUNE", "DRUMS", "LION",
+    ],
+  },
+  {
+    slug: "hundredth-day",
+    name: "100th Day of School",
+    emoji: "💯",
+    words: [
+      "HUNDRED", "COUNT", "ZERO", "NUMBERS", "TENS", "ONES", "DAYS", "SCHOOL", "CELEBRATE", "CLASS",
+      "TEACHER", "SMARTER", "GROWING", "LEARN", "READ", "MATH", "CROWN", "PARTY", "CENTURY", "PENNIES",
+    ],
+  },
 ];
 
 function theme(slug: string): WordSearchTheme {
@@ -114,6 +150,57 @@ const PRINTABLES: Omit<PrintableWordSearch, "background">[] = [
       "Use the word list as a jumping-off point for writing a short friendship poem.",
     ],
     theme: theme("valentines"),
+  },
+  {
+    slug: "martin-luther-king-jr-day",
+    title: "Martin Luther King Jr. Day Word Search",
+    group: "Holidays & Seasons",
+    description:
+      "Free printable Martin Luther King Jr. Day word search with DREAM, PEACE, JUSTICE, and FREEDOM. Easy, Medium, and Hard levels with an answer key.",
+    intro: [
+      "Dream, peace, justice, and freedom: this Martin Luther King Jr. Day word search pairs well with a classroom lesson about Dr. King's life and the civil rights movement.",
+      "The word list sticks to the ideas he spoke about, like UNITY, COURAGE, and NONVIOLENCE, so it works as a calm starting point for a bigger conversation. NONVIOLENCE is the longest word, so it only shows up in the Medium and Hard puzzles.",
+    ],
+    ideas: [
+      "Read part of the \"I Have a Dream\" speech aloud, then ask students to find the words they heard.",
+      "After the puzzle, have each student write one sentence about their own dream for the world.",
+      "Use it on the day before the holiday as a quiet activity that opens a class discussion.",
+    ],
+    theme: theme("mlk-day"),
+  },
+  {
+    slug: "groundhog-day",
+    title: "Groundhog Day Word Search",
+    group: "Holidays & Seasons",
+    description:
+      "Free printable Groundhog Day word search with SHADOW, BURROW, SPRING, and WOODCHUCK. Three difficulty levels and an answer key.",
+    intro: [
+      "Will he see his shadow? This Groundhog Day word search is a fun way to celebrate February 2, the day a groundhog is said to predict whether spring comes early.",
+      "It mixes groundhog words like BURROW and HIBERNATE with weather words like FORECAST and CLOUDY, so it fits right in with a science lesson too.",
+    ],
+    ideas: [
+      "Before the big day, have kids vote on whether the groundhog will see his shadow, then check the news on February 2.",
+      "Pair it with a lesson on shadows: go outside and trace each other's shadows at different times of day.",
+      "Keep a few copies for a cozy indoor recess in the middle of winter.",
+    ],
+    theme: theme("groundhog-day"),
+  },
+  {
+    slug: "lunar-new-year",
+    title: "Lunar New Year Word Search",
+    group: "Holidays & Seasons",
+    description:
+      "Free printable Lunar New Year word search with lanterns, dragons, dumplings, and red envelopes. Easy, Medium, and Hard with an answer key.",
+    intro: [
+      "Lanterns, dragons, dumplings, and red envelopes: this Lunar New Year word search celebrates one of the biggest holidays in the world, marked by families across China, Korea, Vietnam, and beyond.",
+      "Words like ZODIAC, FORTUNE, and GOAT connect to the animal of the year, and longer words like FIREWORKS and DUMPLINGS give older kids a good challenge on the Hard level.",
+    ],
+    ideas: [
+      "Make paper lanterns as a class after finishing the puzzle.",
+      "Have students look up their own zodiac animal by birth year.",
+      "Share dumplings or oranges as a treat while everyone works on the puzzle.",
+    ],
+    theme: theme("lunar-new-year"),
   },
   {
     slug: "zoo-animals",
@@ -235,6 +322,23 @@ const PRINTABLES: Omit<PrintableWordSearch, "background">[] = [
     theme: theme("school"),
   },
   {
+    slug: "100th-day-of-school",
+    title: "100th Day of School Word Search",
+    group: "School & Everyday",
+    description:
+      "Free printable 100th Day of School word search with HUNDRED, COUNT, CENTURY, and PENNIES. A fun classroom activity with an answer key.",
+    intro: [
+      "One hundred days smarter! This 100th Day of School word search is made for the classroom party, with words about counting, numbers, and how much everyone has grown since the first day.",
+      "Short words like ZERO, TENS, and ONES make the Easy version a good fit for kindergarten and first grade, while CELEBRATE and CENTURY keep older students busy.",
+    ],
+    ideas: [
+      "Add it to a 100th Day station alongside counting 100 snacks or stacking 100 cups.",
+      "Challenge students to find 100 things in the room after they finish the puzzle.",
+      "Send it home as a fun take-home page for families to try together.",
+    ],
+    theme: theme("hundredth-day"),
+  },
+  {
     slug: "birthday",
     title: "Birthday Word Search",
     group: "School & Everyday",
@@ -331,6 +435,34 @@ const BACKGROUND: Record<string, PrintableWordSearch["background"]> = {
     paragraphs: [
       "A PENCIL has never had any lead in it. The gray part is graphite mixed with clay, and the more clay, the lighter the line. Before rubber erasers were common, people rubbed out pencil marks with balls of soft bread.",
       "Crayola sold its first box of crayons in 1903, with eight colors for a nickel. And LIBRARY comes from the Latin word liber, which means book, so a library is simply a place for books.",
+    ],
+  },
+  "martin-luther-king-jr-day": {
+    heading: "About Dr. King and the Holiday",
+    paragraphs: [
+      "Martin Luther King Jr. was born on January 15, 1929, in ATLANTA, Georgia, and became a minister like his father. He led peaceful protests for equal rights, including the Montgomery bus boycott in 1955 and 1956, and he believed in NONVIOLENCE even when he was treated unfairly.",
+      "In 1963 he gave his famous \"I Have a Dream\" SPEECH at the Lincoln Memorial during the March on Washington. A year later he won the NOBEL Peace Prize. The holiday was signed into law in 1983 and is held on the third Monday in January. Since 1994 it has also been a national day of SERVICE, when many people volunteer in their communities.",
+    ],
+  },
+  "groundhog-day": {
+    heading: "How Groundhog Day Started",
+    paragraphs: [
+      "The best-known GROUNDHOG is Punxsutawney PHIL, who has been \"predicting\" the weather in Punxsutawney, Pennsylvania, since 1887. The story goes that if he sees his SHADOW, there will be six more WEEKS of WINTER. If he doesn't, SPRING will come early.",
+      "The idea comes from an older European tradition, when German farmers watched badgers and hedgehogs for weather signs. A groundhog is also called a WOODCHUCK, and it is a kind of MARMOT in the squirrel family. Groundhogs really do HIBERNATE, and their hearts slow way down while they sleep through the cold months. As for Phil's FORECAST? He has been right less than half the time.",
+    ],
+  },
+  "lunar-new-year": {
+    heading: "Lunar New Year Traditions",
+    paragraphs: [
+      "Lunar New Year follows the MOON, so its date changes every year and always lands between late January and late February. In 2027 it begins on February 6. It is called the SPRING Festival in China, Seollal in Korea, and Tết in Vietnam.",
+      "Each year is named after one of 12 ZODIAC animals, and 2027 is the Year of the GOAT. Families clean their homes to sweep out bad LUCK, share a big FEAST, and give children RED envelopes with money inside for good FORTUNE. Long NOODLES stand for a long life, and the celebrations end about two weeks later with the Lantern Festival.",
+    ],
+  },
+  "100th-day-of-school": {
+    heading: "Fun Facts About the Number 100",
+    paragraphs: [
+      "Most schools reach their 100th day in late January or February, depending on when the school year started. It's a great time to look back at how much everyone has learned.",
+      "One hundred shows up in lots of places. One hundred PENNIES make a dollar, and a CENTURY is 100 years. Both words come from the Latin word centum, which means hundred. And here's a surprise: even though centipede means \"hundred feet,\" no centipede has exactly 100 legs, because they always have an odd number of leg pairs.",
     ],
   },
   birthday: {

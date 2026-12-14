@@ -8,8 +8,8 @@ import { printableBySlug } from "@/lib/printable-word-search";
 // Which printable themes to feature, by month (0 = January). The homepage is
 // built ahead of time, so the visitor's own date picks the themes after load.
 const FEATURED_BY_MONTH: string[][] = [
-  ["new-year", "winter", "valentines-day", "space"], // Jan
-  ["valentines-day", "winter", "pets", "zoo-animals"], // Feb
+  ["new-year", "martin-luther-king-jr-day", "winter", "groundhog-day"], // Jan
+  ["valentines-day", "100th-day-of-school", "groundhog-day", "lunar-new-year"], // Feb
   ["weather", "farm-animals", "zoo-animals", "space"], // Mar
   ["weather", "farm-animals", "pets", "ocean"], // Apr
   ["farm-animals", "ocean", "zoo-animals", "birthday"], // May
