@@ -42,3 +42,6 @@ next-env.d.ts
 
 # marketing images (Pinterest pins etc.)
 /marketing/
+
+# files the Claude app saves into this folder
+/Claude outputs/
