@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { ChangeEvent, FormEvent } from "react";
 
 import { toDateKey } from "@/lib/word-pounce";
@@ -19,6 +19,8 @@ import {
   type LadderDay,
 } from "@/lib/games";
 import NextPuzzleCountdown from "@/components/NextPuzzleCountdown";
+import TootieBuddy from "@/components/TootieBuddy";
+import { tootieLine, type TootieMood } from "@/lib/tootie";
 
 const FIRST_LADDER_DATE = "2026-11-19";
 const MAX_HINTS = 3;
@@ -50,6 +52,21 @@ function makePracticeLadder(data: LadderData, dictionary: Set<string>, common: S
     if (!solution) continue;
     return { number: 0, start, end, par: solution.length - 1, solution };
   }
+  return null;
+}
+
+// What Tootie says when the ladder is finished, based on steps vs par.
+function finishLine(steps: number, puzzle: LadderDay) {
+  const values = { n: steps, par: puzzle.par, E: puzzle.end.toUpperCase() };
+  if (steps < puzzle.par) return tootieLine("ladderBeatPar", values);
+  if (steps === puzzle.par) return tootieLine("ladderOnPar", values);
+  return tootieLine("ladderOverPar", values);
+}
+
+// Tootie wears a crown for beating par and a gold star for matching it.
+function ladderAccessory(steps: number, par: number) {
+  if (steps < par) return { emoji: "👑", name: "her crown" };
+  if (steps === par) return { emoji: "⭐", name: "a gold star" };
   return null;
 }
 
@@ -89,10 +106,21 @@ export default function WordLadderGame() {
   const [hints, setHints] = useState(0);
   const [gaveUp, setGaveUp] = useState(false);
   const [input, setInput] = useState("");
-  const [message, setMessage] = useState<{ text: string; tone: "good" | "bad" | "info" } | null>(null);
+  const [message, setMessage] = useState<{ text: string; tone: "good" | "bad" | "info"; mood: TootieMood } | null>(null);
+  const [beat, setBeat] = useState(0);
+  const [lastActive, setLastActive] = useState(0);
+  const beatRef = useRef(0);
   const [copied, setCopied] = useState(false);
   const [practice, setPractice] = useState<LadderDay | null>(null);
   const inputRef = useRef<HTMLInputElement | null>(null);
+
+  // Tootie says something and reacts with a mood animation.
+  const say = useCallback((mood: TootieMood, text: string, tone: "good" | "bad" | "info" = "info") => {
+    setMessage({ text, tone, mood });
+    beatRef.current += 1;
+    setBeat(beatRef.current);
+    setLastActive(Date.now());
+  }, []);
 
   useEffect(() => {
     let key = toDateKey(new Date());
@@ -114,11 +142,22 @@ export default function WordLadderGame() {
   useEffect(() => {
     if (!puzzle) return;
     const saved = storageKey ? readStorage<Saved>(storageKey) : null;
-    setMessage(null);
+    const savedRungs = saved?.rungs?.length ? saved.rungs : [puzzle.start];
     setInput("");
-    setRungs(saved?.rungs?.length ? saved.rungs : [puzzle.start]);
+    setRungs(savedRungs);
     setHints(saved?.hints ?? 0);
     setGaveUp(saved?.gaveUp ?? false);
+
+    // Tootie's opening line depends on where the player left off.
+    const at = savedRungs[savedRungs.length - 1];
+    const taken = savedRungs.length - 1;
+    const values = { S: puzzle.start.toUpperCase(), E: puzzle.end.toUpperCase(), par: puzzle.par };
+    if (saved?.gaveUp) say("sleepy", tootieLine("ladderGaveUp"));
+    else if (at === puzzle.end) say("celebrate", finishLine(taken, puzzle), "good");
+    else if (taken > 0) say("happy", tootieLine("ladderWelcomeBack", { ...values, W: at.toUpperCase(), n: taken, s: taken === 1 ? "" : "s" }));
+    else if (practice) say("excited", tootieLine("ladderPractice", values));
+    else say("idle", tootieLine("ladderGreet", values));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [puzzle, storageKey]);
 
   const last = rungs[rungs.length - 1];
@@ -138,7 +177,7 @@ export default function WordLadderGame() {
     if (!data) return;
     const next = makePracticeLadder(data, dictionary, common);
     if (!next) {
-      setMessage({ text: "Tootie couldn't build a practice ladder. Try again?", tone: "info" });
+      say("confused", "I couldn't build a practice ladder. Try again?");
       return;
     }
     setCopied(false);
@@ -158,7 +197,7 @@ export default function WordLadderGame() {
     save({ rungs: nextRungs, hints: nextHints });
     if (puzzle && word === puzzle.end) {
       vibrate(40);
-      setMessage(null);
+      say("celebrate", finishLine(nextRungs.length - 1, puzzle), "good");
     }
   }
 
@@ -173,24 +212,27 @@ export default function WordLadderGame() {
     const current = last.toUpperCase();
     const changed = [...word].filter((letter, index) => letter !== last[index]).length;
 
+    const end = puzzle.end.toUpperCase();
     if (word.length !== puzzle.start.length) {
-      setMessage({ text: `Almost! Every word in this ladder has ${puzzle.start.length} letters.`, tone: "bad" });
+      say("confused", tootieLine("ladderWrongLength", { n: puzzle.start.length }), "bad");
     } else if (word === last) {
-      setMessage({ text: `That's the same word! Change one letter of ${current} to make a new word.`, tone: "bad" });
+      say("confused", tootieLine("ladderSame", { C: current }), "bad");
     } else if (changed > 1) {
-      setMessage({
-        text: `Oops, ${shown} changes ${changed} letters. Only one letter of ${current} can change at a time.`,
-        tone: "bad",
-      });
+      say("surprised", tootieLine("ladderTooMany", { W: shown, n: changed, C: current }), "bad");
     } else if (rungs.includes(word)) {
-      setMessage({ text: `You already climbed through ${shown}. Try a different letter.`, tone: "bad" });
+      say("smug", tootieLine("ladderAlready", { W: shown }), "bad");
     } else if (!dictionary.has(word)) {
-      setMessage({
-        text: `Hmm, Tootie doesn't think ${shown} is a real word. Try changing a different letter of ${current}.`,
-        tone: "bad",
-      });
+      say("confused", tootieLine("ladderNotWord", { W: shown, C: current }), "bad");
     } else {
-      setMessage(word === puzzle.end ? null : { text: `${word.toUpperCase()} works! 🐾`, tone: "good" });
+      if (word !== puzzle.end) {
+        // React to whether the step got the player closer to the end word.
+        const path = shortestLadder(word, puzzle.end, dictionary, common);
+        const left = path ? path.length - 1 : null;
+        if (left === null) say("thinking", tootieLine("ladderStuck", { W: shown, E: end }), "info");
+        else if (left === 1) say("excited", tootieLine("ladderCloser", { W: shown, E: end }), "good");
+        else if (stepsLeft !== null && left >= stepsLeft) say("thinking", tootieLine("ladderDetour", { W: shown, E: end }), "info");
+        else say("happy", tootieLine("ladderStep", { W: shown }), "good");
+      }
       addRung(word);
       return;
     }
@@ -202,24 +244,32 @@ export default function WordLadderGame() {
     const nextRungs = rungs.slice(0, -1);
     setRungs(nextRungs);
     save({ rungs: nextRungs });
-    setMessage(null);
+    say("swat", tootieLine("ladderUndo", { W: last.toUpperCase() }));
   }
 
   function hint() {
     if (!puzzle || finished || hints >= MAX_HINTS) return;
     const path = shortestLadder(last, puzzle.end, dictionary, common);
     if (!path || path.length < 2) {
-      setMessage({ text: "Tootie can't find a way from here. Try undoing a step.", tone: "info" });
+      say("confused", tootieLine("ladderNoPath"));
       return;
     }
-    setMessage({ text: `Tootie suggests ${path[1].toUpperCase()}. 💡`, tone: "info" });
+    say("thinking", tootieLine("ladderHint", { W: path[1].toUpperCase() }));
     addRung(path[1], true);
   }
 
   function giveUp() {
     setGaveUp(true);
     save({ gaveUp: true });
+    say("sleepy", tootieLine("ladderGaveUp"));
   }
+
+  // Tootie dozes off if nothing happens for a while.
+  useEffect(() => {
+    if (!puzzle || finished || !lastActive || message?.mood === "sleepy") return;
+    const timer = window.setTimeout(() => say("sleepy", tootieLine("ladderSleepy")), 45000);
+    return () => window.clearTimeout(timer);
+  }, [lastActive, puzzle, finished, message, say]);
 
   const solutionFromHere = useMemo(() => {
     if (!puzzle || !gaveUp || solved) return null;
@@ -289,7 +339,11 @@ export default function WordLadderGame() {
               <input
                 ref={inputRef}
                 value={input}
-                onChange={(event: ChangeEvent<HTMLInputElement>) => setInput(event.target.value.replace(/[^a-zA-Z]/g, "").slice(0, puzzle.start.length))}
+                onChange={(event: ChangeEvent<HTMLInputElement>) => {
+                  setInput(event.target.value.replace(/[^a-zA-Z]/g, "").slice(0, puzzle.start.length));
+                  if (message?.mood === "sleepy") say("surprised", "I'm up! I'm up! 🐾");
+                  else setLastActive(Date.now());
+                }}
                 maxLength={puzzle.start.length}
                 autoCapitalize="none"
                 autoComplete="off"
@@ -319,16 +373,13 @@ export default function WordLadderGame() {
         )}
       </div>
 
-      {message && !finished && (
-        <p
-          role="status"
-          className={`mt-4 text-center font-bold ${
-            message.tone === "good" ? "text-[#2f7a3e]" : message.tone === "bad" ? "text-[#b23b4f]" : "text-[#755d52]"
-          }`}
-        >
-          {message.text}
-        </p>
-      )}
+      <TootieBuddy
+        mood={message?.mood ?? "idle"}
+        text={message?.text ?? "Type a word to start climbing!"}
+        tone={message?.tone}
+        beat={beat}
+        accessory={solved && puzzle ? ladderAccessory(steps, puzzle.par) : null}
+      />
 
       {!finished && stepsLeft !== null && (
         <p className="mt-4 text-center text-sm font-bold text-[#755d52]">
@@ -365,13 +416,11 @@ export default function WordLadderGame() {
               <p className="text-xl font-black text-[#4a2e25]">
                 🎉 You climbed it in {steps} step{steps === 1 ? "" : "s"}!
               </p>
-              <p className="mt-1 text-[#755d52]">
-                {steps < puzzle.par
-                  ? "Wow, you beat par! Top Cat climbing. 🐱"
-                  : steps === puzzle.par
-                    ? "Right on par. Purr-fect! ⭐"
-                    : `Par was ${puzzle.par}. Tootie's way: ${puzzle.solution.map((w) => w.toUpperCase()).join(" → ")}`}
-              </p>
+              {steps > puzzle.par && (
+                <p className="mt-1 text-[#755d52]">
+                  Tootie&apos;s way: {puzzle.solution.map((w) => w.toUpperCase()).join(" → ")}
+                </p>
+              )}
               {!practice && (
                 <button type="button" onClick={share} className={`${pillButton} mt-4`}>
                   {copied ? "✓ Result copied!" : "📤 Share my ladder"}

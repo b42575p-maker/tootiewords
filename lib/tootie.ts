@@ -99,6 +99,57 @@ const LINES = {
   ],
   pounceRare: ["Only {pct}% of players have pounced today! 🏆"],
   pounceCommon: ["{pct}% of players have pounced today. You're one of them!"],
+  // Word Ladder
+  ladderGreet: [
+    "Let's climb! Turn {S} into {E} one letter at a time. Par is {par}.",
+    "Mrrrow! Today's ladder goes from {S} to {E}. Can you do it in {par} steps?",
+    "Ready? Change one letter at a time to get from {S} to {E}. Par is {par}.",
+  ],
+  ladderWelcomeBack: [
+    "Welcome back! You're on {W}, {n} step{s} in. Keep climbing!",
+    "You're back! We left off at {W}. Let's reach {E}.",
+  ],
+  ladderPractice: [
+    "A practice ladder! {S} to {E}. Par is {par}.",
+    "Practice time! Get from {S} to {E}, no pressure. 🐾",
+  ],
+  ladderStep: ["{W} works! 🐾", "{W}, nice step!", "Up we go: {W}!", "{W}! Purr-fect."],
+  ladderCloser: [
+    "{W}! Just one more step to {E}! 😺",
+    "{W}! I can almost reach {E} from here!",
+  ],
+  ladderDetour: [
+    "{W} is a real word, but it doesn't get us closer to {E}. Hmm... 🤔",
+    "{W} works, but that's a little detour. You can always undo.",
+  ],
+  ladderStuck: [
+    "{W} is a word, but I can't find a way to {E} from it. Try undoing that step.",
+  ],
+  ladderWrongLength: ["Every word in this ladder has {n} letters.", "Almost! I need a {n}-letter word."],
+  ladderSame: ["That's the same word! Change one letter of {C}.", "{C} again? Change just one letter."],
+  ladderTooMany: [
+    "Oops, {W} changes {n} letters. Only one letter of {C} can change at a time.",
+    "{W} changes {n} letters. One at a time, please! 🐾",
+  ],
+  ladderAlready: ["We already climbed through {W}. Try a different letter. 😼"],
+  ladderNotWord: [
+    "Hmm, I don't think {W} is a word. Try changing a different letter of {C}.",
+    "{W}? Never heard of it. 🤔 Try another letter of {C}.",
+  ],
+  ladderHint: ["Psst... try {W}. 💡", "Here's a secret: {W} is a good next step. 🤫"],
+  ladderNoPath: ["I can't find a way from here. Try undoing a step."],
+  ladderUndo: ["*swat* I knocked {W} off the ladder.", "*paw* {W} is gone. Try another step!"],
+  ladderBeatPar: [
+    "You beat par! {n} steps! That calls for my crown. 👑",
+    "WOW, {n} steps! Even better than my best. 👑",
+  ],
+  ladderOnPar: ["Right on par in {n} steps! You earned a gold star. ⭐", "Par! {n} steps, purr-fect. ⭐"],
+  ladderOverPar: [
+    "You made it to {E} in {n} steps! 🎉 Par was {par}. Try to match it tomorrow!",
+    "Made it! {n} steps. 🎉 See if you can hit par {par} next time.",
+  ],
+  ladderGaveUp: ["Here's one way up. A new ladder arrives tomorrow! 💤"],
+  ladderSleepy: ["Zzz... Type a word to wake me up.", "*yawn* Stuck? A 💡 Hint can help."],
 };
 
 export type TootieLineKey = keyof typeof LINES;
