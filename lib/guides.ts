@@ -43,6 +43,13 @@ export const guides: Guide[] = [
       "All the two-letter words in our list, grouped by letter, plus the high-scoring ones with J, Q, X, and Z and the all-vowel words that rescue a bad rack.",
     badge: "2",
   },
+  {
+    slug: "words-without-repeating-letters",
+    title: "Longest Words Without Repeating Letters",
+    description:
+      "The longest English words that never use a letter twice, how rare these isograms get as words grow, and why they make the best Wordle openers.",
+    badge: "15",
+  },
 ];
 
 export function guideMetadata(slug: string): Metadata {

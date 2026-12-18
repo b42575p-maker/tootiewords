@@ -1,3 +1,4 @@
+import Link from "next/link";
 import GuideLayout, {
   H2,
   H3,
@@ -97,7 +98,16 @@ export default function BestWordleStartingWordsGuide() {
         </li>
         <li>
           <strong>Vowels cluster in the middle.</strong> A, O, and I dominate
-          the second and third spots.
+          the second and third spots. If A turns green in the second spot, browse
+          the{" "}
+          <Link href="/5-letter-words-with-a-in-second-position" className="font-bold text-[#d8741e] hover:underline">
+            5-letter words with A in the second position
+          </Link>
+          ; for O, see{" "}
+          <Link href="/5-letter-words-with-o-in-second-position" className="font-bold text-[#d8741e] hover:underline">
+            O in the second position
+          </Link>
+          .
         </li>
         <li>
           <strong>E loves the end.</strong> It is the most common letter in

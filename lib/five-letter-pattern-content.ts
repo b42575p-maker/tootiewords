@@ -699,6 +699,19 @@ export const fiveLetterPatternContent: Record<string, FiveLetterPatternContent> 
           "70% of these words have another vowel after the A, most often an E near the end, as in GAMES, CASES, and WATER. Doubled letters are common too: HAPPY, CARRY, CALLS, WALLS, and DADDY.",
         ],
       },
+      {
+        title: "When A Is Green in the Second Spot",
+        paragraphs: [
+          "If Wordle shows A as the 2nd letter, the ending is often the quickest thing to pin down. S ends 123 of these 386 words (about 1 in 3), mostly plurals like MAKES, GAMES, and HANDS. Wordle's daily answers rarely use simple plurals, so try words like PARTY, WATCH, or LARGE before you guess one.",
+          "After S, the most common last letters are Y (47 words, as in PARTY, EARLY, HAPPY, and FANCY) and E (43 words, as in LARGE, RANGE, TABLE, and DANCE). Words ending in H, like WATCH, MARCH, EARTH, and FAITH, are fewer but show up often in puzzles.",
+        ],
+      },
+      {
+        title: "Words With No Other Vowel",
+        paragraphs: [
+          "About 37% of these words (142 of 386) have no vowel besides the A in second place, such as WATCH, MARCH, HANDS, CARDS, and FACTS. If your guesses have already ruled out E, I, O, and U, this smaller group is where your answer is hiding.",
+        ],
+      },
     ],
     traps: [
       {
@@ -729,6 +742,10 @@ export const fiveLetterPatternContent: Record<string, FiveLetterPatternContent> 
       {
         q: "What letter usually comes after the A?",
         a: "R is most common (12%), followed by N and T.",
+      },
+      {
+        q: "What are 5-letter words with A as the second letter and Y at the end?",
+        a: "Common ones include PARTY, EARLY, HAPPY, DAILY, CARRY, BADLY, FANCY, CANDY, and NASTY. Y ends 47 of the 386 common words with A in second place.",
       },
     ],
   },

@@ -140,7 +140,7 @@ export default function WordsWithNoVowelsPage() {
             <li>Our word list has 181 words of two or more letters with no A, E, I, O, or U.</li>
             <li>149 of them use <strong>Y</strong> as a vowel, as in <strong>RHYTHM</strong> and <strong>GYM</strong>.</li>
             <li>Only 32 skip Y too, mostly sounds like <strong>HMM</strong> and <strong>SHH</strong> or Welsh words like <strong>CWM</strong>.</li>
-            <li>The longest are seven letters: <strong>RHYTHMS</strong> and <strong>TSKTSKS</strong>.</li>
+            <li>The longest have seven letters, such as <strong>RHYTHMS</strong> and <strong>TSKTSKS</strong>.</li>
             </ul>
             <Link
               href="/guides/words-without-vowels"
@@ -183,48 +183,119 @@ export default function WordsWithNoVowelsPage() {
           </p>
 
           <h2 className="mt-10 text-2xl font-black text-[#4a2e25]">
-            Useful Patterns in Vowelless Spellings
+            How Many Words Have No Vowels?
           </h2>
 
           <p className="mt-4 leading-8 text-[#755d52]">
-            Many familiar English words without
-            A, E, I, O, or U depend on Y to carry
-            the syllable. Short expressions and
-            borrowed or specialized entries can
-            create other patterns as well. The All
-            Words view is therefore likely to contain
-            entries that are much less familiar than
-            those shown under Common Words.
+            Fewer than you might guess. Out of roughly 275,000 words in our list,
+            only <strong>181</strong> have two or more letters and no A, E, I, O, or
+            U. That is less than one word in a thousand. Most of them are short:
+            100 have four letters or fewer, and only four reach seven letters.
           </p>
+
+          <h2 className="mt-10 text-2xl font-black text-[#4a2e25]">
+            Words With No Vowels, Not Even Y
+          </h2>
+
+          <p className="mt-4 leading-8 text-[#755d52]">
+            If you also leave out Y, the list shrinks to just 32 entries. The
+            ones you are most likely to see in a game or a book are below. They
+            are mostly sounds people make, plus a few words borrowed from Welsh,
+            where W can work as a vowel:
+          </p>
+          <div className="mt-4 flex flex-wrap gap-2">
+            <span className="rounded-full border border-[#efc89f] bg-[#fffaf4] px-4 py-2 font-bold text-[#6b4938]">HM</span>
+            <span className="rounded-full border border-[#efc89f] bg-[#fffaf4] px-4 py-2 font-bold text-[#6b4938]">MM</span>
+            <span className="rounded-full border border-[#efc89f] bg-[#fffaf4] px-4 py-2 font-bold text-[#6b4938]">SH</span>
+            <span className="rounded-full border border-[#efc89f] bg-[#fffaf4] px-4 py-2 font-bold text-[#6b4938]">BRR</span>
+            <span className="rounded-full border border-[#efc89f] bg-[#fffaf4] px-4 py-2 font-bold text-[#6b4938]">CWM</span>
+            <span className="rounded-full border border-[#efc89f] bg-[#fffaf4] px-4 py-2 font-bold text-[#6b4938]">HMM</span>
+            <span className="rounded-full border border-[#efc89f] bg-[#fffaf4] px-4 py-2 font-bold text-[#6b4938]">NTH</span>
+            <span className="rounded-full border border-[#efc89f] bg-[#fffaf4] px-4 py-2 font-bold text-[#6b4938]">PST</span>
+            <span className="rounded-full border border-[#efc89f] bg-[#fffaf4] px-4 py-2 font-bold text-[#6b4938]">SHH</span>
+            <span className="rounded-full border border-[#efc89f] bg-[#fffaf4] px-4 py-2 font-bold text-[#6b4938]">TSK</span>
+            <span className="rounded-full border border-[#efc89f] bg-[#fffaf4] px-4 py-2 font-bold text-[#6b4938]">ZZZ</span>
+            <span className="rounded-full border border-[#efc89f] bg-[#fffaf4] px-4 py-2 font-bold text-[#6b4938]">PSST</span>
+            <span className="rounded-full border border-[#efc89f] bg-[#fffaf4] px-4 py-2 font-bold text-[#6b4938]">PFFT</span>
+            <span className="rounded-full border border-[#efc89f] bg-[#fffaf4] px-4 py-2 font-bold text-[#6b4938]">CRWTH</span>
+            <span className="rounded-full border border-[#efc89f] bg-[#fffaf4] px-4 py-2 font-bold text-[#6b4938]">CWTCH</span>
+          </div>
+
+          <p className="mt-4 leading-8 text-[#755d52]">
+            To see every one, switch the finder above to All Words and type Y
+            into Exclude Letters.
+          </p>
+
+          <h2 className="mt-10 text-2xl font-black text-[#4a2e25]">
+            Long Words Without Vowels
+          </h2>
+
+          <p className="mt-4 leading-8 text-[#755d52]">
+            Long vowel-free words are rare, and almost all of them lean on Y. The
+            only everyday six-letter example is <strong>RHYTHM</strong>, and its
+            plural <strong>RHYTHMS</strong> is the best-known seven-letter one.
+            These are the longest words in the list:
+          </p>
+          <div className="mt-4 flex flex-wrap gap-2">
+            <span className="rounded-full border border-[#efc89f] bg-[#fffaf4] px-4 py-2 font-bold text-[#6b4938]">RHYTHMS</span>
+            <span className="rounded-full border border-[#efc89f] bg-[#fffaf4] px-4 py-2 font-bold text-[#6b4938]">TSKTSKS</span>
+            <span className="rounded-full border border-[#efc89f] bg-[#fffaf4] px-4 py-2 font-bold text-[#6b4938]">NYMPHLY</span>
+            <span className="rounded-full border border-[#efc89f] bg-[#fffaf4] px-4 py-2 font-bold text-[#6b4938]">RHYTHM</span>
+            <span className="rounded-full border border-[#efc89f] bg-[#fffaf4] px-4 py-2 font-bold text-[#6b4938]">SYZYGY</span>
+            <span className="rounded-full border border-[#efc89f] bg-[#fffaf4] px-4 py-2 font-bold text-[#6b4938]">SPRYLY</span>
+            <span className="rounded-full border border-[#efc89f] bg-[#fffaf4] px-4 py-2 font-bold text-[#6b4938]">GLYPHS</span>
+            <span className="rounded-full border border-[#efc89f] bg-[#fffaf4] px-4 py-2 font-bold text-[#6b4938]">NYMPHS</span>
+            <span className="rounded-full border border-[#efc89f] bg-[#fffaf4] px-4 py-2 font-bold text-[#6b4938]">CRYPTS</span>
+            <span className="rounded-full border border-[#efc89f] bg-[#fffaf4] px-4 py-2 font-bold text-[#6b4938]">TRYSTS</span>
+            <span className="rounded-full border border-[#efc89f] bg-[#fffaf4] px-4 py-2 font-bold text-[#6b4938]">MYRRHS</span>
+            <span className="rounded-full border border-[#efc89f] bg-[#fffaf4] px-4 py-2 font-bold text-[#6b4938]">SPHYNX</span>
+          </div>
+
+          <p className="mt-4 leading-8 text-[#755d52]">
+            For five-letter words, try familiar ones like <strong>CRYPT</strong>, 
+            <strong>GLYPH</strong>, <strong>NYMPH</strong>, <strong>PSYCH</strong>, 
+            <strong>SYNTH</strong>, <strong>MYRRH</strong>, and 
+            <strong>PYGMY</strong>. Set Word Length to 5 above to see all 54.
+          </p>
+
+          <h2 className="mt-10 text-2xl font-black text-[#4a2e25]">
+            Are There Words Without Syllables?
+          </h2>
+
+          <p className="mt-4 leading-8 text-[#755d52]">
+            Not quite. Every word has at least one syllable, but a few of the
+            words on this page build that syllable around a consonant sound
+            instead of a vowel sound. When you say <strong>SHH</strong> or 
+            <strong>PSST</strong>, the syllable is a hiss, and in 
+            <strong>HMM</strong> it is a hum. That is why these words can be
+            spelled without any vowel letters at all.
+          </p>
+
+          <script
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{
+              __html: JSON.stringify({
+                "@context": "https://schema.org",
+                "@type": "FAQPage",
+                mainEntity: [
+                  { "@type": "Question", name: "How many words have no vowels?", acceptedAnswer: { "@type": "Answer", text: "Our list of about 275,000 English words has 181 words of two or more letters with no A, E, I, O, or U. 149 of them use Y as a vowel, and only 32 have no Y either." } },
+                  { "@type": "Question", name: "What words have no vowels and no Y?", acceptedAnswer: { "@type": "Answer", text: "Words with no A, E, I, O, U, or Y are mostly sounds and Welsh borrowings, such as HMM, SHH, PSST, BRR, PFFT, TSK, ZZZ, NTH, CWM, and CRWTH." } },
+                  { "@type": "Question", name: "What is the longest word without vowels?", acceptedAnswer: { "@type": "Answer", text: "The longest words with no A, E, I, O, or U have seven letters, such as RHYTHMS and TSKTSKS. RHYTHM is the best-known six-letter example." } },
+                  { "@type": "Question", name: "Are there words without syllables?", acceptedAnswer: { "@type": "Answer", text: "Every word has at least one syllable, but sound words like SHH, PSST, and HMM build their syllable around a hissing or humming consonant instead of a vowel sound." } }
+                ]
+              })
+            }}
+          />
 
           <h2 className="mt-10 text-2xl font-black text-[#4a2e25]">
             Narrow the List With Other Clues
           </h2>
 
           <p className="mt-4 leading-8 text-[#755d52]">
-            Choose Word Length when you know how many
-            letters you need. Starts With and Ends
-            With can identify a known edge of the
-            pattern, while Contains requires another
-            letter to appear somewhere in the word.
-            Exclude Letters is useful when you have
-            additional consonants or Y ruled out.
-          </p>
-
-          <h2 className="mt-10 text-2xl font-black text-[#4a2e25]">
-            A Note About Word Lists
-          </h2>
-
-          <p className="mt-4 leading-8 text-[#755d52]">
-            Dictionaries do not always contain
-            exactly the same vocabulary, especially
-            when unusual spellings, abbreviations,
-            borrowed words, or specialized terms are
-            involved. TootieWords provides a Common
-            Words view and a broader All Words view.
-            If you are solving a particular game or
-            puzzle, check its own accepted-word rules
-            when validity matters.
+            Choose Word Length when you know how many letters you need. Starts
+            With and Ends With pin down a known edge of the word, Contains
+            requires another letter, and Exclude Letters removes anything you
+            have ruled out, including Y.
           </p>
 
           <h2 className="mt-10 text-2xl font-black text-[#4a2e25]">
